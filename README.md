@@ -2,7 +2,7 @@
 
 Domain-root GitHub Pages site and discoverability infrastructure for public projects.
 
-The [central sitemap workflow](https://github.com/RuchirChawdhry/ci-workflows/blob/main/docs/sitemap-index.md) discovers public GitHub Pages project sitemaps and deploys a root project directory, robots.txt, sitemap.xml (all discovered page URLs) and sitemaps.xml (index of individual sitemap files). It runs daily, on main pushes and on manual dispatch.
+The [central sitemap workflow](https://github.com/RuchirChawdhry/ci-workflows/blob/main/docs/sitemap-index.md) discovers public GitHub Pages project sitemaps and deploys a root project directory, robots.txt, sitemap.xml (all discovered page URLs) and sitemaps.xml (index of individual sitemap files). It runs every six hours, on main pushes and on manual dispatch.
 
 ## Setup
 
@@ -22,7 +22,7 @@ The generated [robots.txt](https://ruchirchawdhry.github.io/robots.txt) explicit
 
 ## AI documentation index
 
-[llms.txt](https://ruchirchawdhry.github.io/llms.txt) is a generated catalogue of project-level AI-readable documentation indexes. The central workflow discovers valid files automatically, includes repository descriptions, and refreshes the catalogue with the daily sitemap build. It does not require a manual project list.
+[llms.txt](https://ruchirchawdhry.github.io/llms.txt) is a generated catalogue of project-level AI-readable documentation indexes. The central workflow discovers valid files automatically, includes repository descriptions, and refreshes the catalogue with the scheduled sitemap build. It does not require a manual project list.
 
 ## Reference documentation
 
@@ -31,3 +31,7 @@ The generated [robots.txt](https://ruchirchawdhry.github.io/robots.txt) explicit
 The root homepage also publishes a JSON-LD graph for the account identity, website and project collection. See [central structured data implementation](https://github.com/RuchirChawdhry/ci-workflows/blob/main/docs/structured-data.md).
 
 JSON-LD is machine-readable metadata in the HTML head; the generator leaves the visible page content unchanged.
+
+## Pinterest portfolio feed
+
+Subscribe or connect only the [central Pinterest RSS](https://ruchirchawdhry.github.io/pinterest.rss). Public projects publish their own validated `pinterest.rss`; this root site automatically discovers and aggregates those feeds every six hours, preserving original Pin IDs, destination and image URLs. The build also publishes the domain verification tag needed by Pinterest Business. See [central workflow documentation](https://github.com/RuchirChawdhry/ci-workflows/blob/main/docs/pinterest-rss.md).

@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 
 permissions:
@@ -19,3 +19,7 @@ concurrency:
 jobs:
   publish:
     uses: RuchirChawdhry/ci-workflows/.github/workflows/sitemap-index.yml@main
+    with:
+      pinterest: true
+      pinterest-domain-verify: 'f955309cc21ee1d6dedab98424013668' # public Pinterest website verification
+      pinterest-limit: 1000
