@@ -23,3 +23,29 @@ jobs:
       pinterest: true
       pinterest-domain-verify: 'f955309cc21ee1d6dedab98424013668' # public Pinterest website verification
       pinterest-limit: 1000
+
+  indexnow:
+    name: Notify IndexNow after deployment
+    needs: publish
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Restore last successful submission state
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow-state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            indexnow-v1-
+      - name: Submit changed root pages and new sitemap URLs
+        run: |
+          python3 -m unittest discover -s scripts -p test_indexnow.py
+          python3 scripts/indexnow.py --state .indexnow-state.json --key-file public/e30854b1cae3ebc3c88e11bb226d9674.txt
+      - name: Save successful submission state
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .indexnow-state.json
+          key: indexnow-v1-${{ github.run_id }}-${{ github.run_attempt }}

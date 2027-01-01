@@ -35,3 +35,15 @@ JSON-LD is machine-readable metadata in the HTML head; the generator leaves the 
 ## Pinterest portfolio feed
 
 Subscribe or connect only the [central Pinterest RSS](https://ruchirchawdhry.github.io/pinterest.rss). Public projects publish their own validated `pinterest.rss`; this root site automatically discovers and aggregates those feeds every six hours, preserving original Pin IDs, destination and image URLs. The build also publishes the domain verification tag needed by Pinterest Business. See [central workflow documentation](https://github.com/RuchirChawdhry/ci-workflows/blob/main/docs/pinterest-rss.md).
+
+## IndexNow
+
+The root ownership key is a public text file under public/. The existing Pages
+build publishes it at the domain root. After successful deployment, the IndexNow
+job checks the live key, notifies IndexNow of changed root and feed landing pages
+and new URLs discovered in the portfolio sitemap, and saves the successful
+submission state in GitHub Actions cache. Initial deployment submits only the two
+root landing pages and records the existing sitemap as a baseline. Unchanged
+URLs are skipped. Individual project sites remain independently deployed; their
+existing-page changes need notification from their own publishing workflows.
+IndexNow acceptance is not a guarantee of search indexing.
